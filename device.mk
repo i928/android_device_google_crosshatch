@@ -35,6 +35,9 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # ART
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
+WITH_DEXPREOPT := true
+DEX_PREOPT_DEFAULT := generate-vdex-and-image
+WITH_DEXPREOPT_DEBUG_INFO := false
 
 PRODUCT_PROPERTY_OVERRIDES += \
     keyguard.no_require_sim=true
