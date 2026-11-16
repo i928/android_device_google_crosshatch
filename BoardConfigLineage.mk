@@ -11,7 +11,8 @@ TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
 TARGET_KERNEL_CONFIG := b1c1_defconfig
 TARGET_KERNEL_LLVM_BINUTILS := false
-TARGET_KERNEL_SOURCE := kernel/google/msm-4.14-b1c1
+# Same msm-4.14 checkout as sunfish: the b1c1 port is in that line.
+TARGET_KERNEL_SOURCE := kernel/google/msm-4.14
 # Userspace is built against msm-4.9's UAPI headers: the vendor blobs (camera, codec,
 # audio ACDB...) and the ported b1c1 drivers (camera, vidc, audio, legacy ION) keep the
 # 4.9 ABI. Built against 4.14 headers, gralloc sized video buffers differently and the
