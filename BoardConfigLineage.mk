@@ -14,7 +14,8 @@ TARGET_KERNEL_LLVM_BINUTILS := false
 # ld.lld for the LTO link (4.9 kernel branch clang23-lld-lto: Clang 23 ships no
 # LLVMgold.so for gold). Only LD: LLVM_BINUTILS would also force LLVM=1 LLVM_IAS=1.
 TARGET_KERNEL_ADDITIONAL_FLAGS := LD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld
-TARGET_KERNEL_SOURCE := kernel/google/msm-4.14-b1c1
+# Same msm-4.14 checkout as sunfish: the b1c1 port is in that line.
+TARGET_KERNEL_SOURCE := kernel/google/msm-4.14
 # Userspace is built against msm-4.9's UAPI headers: the vendor blobs (camera, codec,
 # audio ACDB...) and the ported b1c1 drivers (camera, vidc, audio, legacy ION) keep the
 # 4.9 ABI. Built against 4.14 headers, gralloc sized video buffers differently and the
