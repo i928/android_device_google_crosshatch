@@ -736,3 +736,4 @@ PRODUCT_VENDOR_PROPERTIES += ro.soc.model=SDM845
 
 # USB webcam (UVC gadget + DeviceAsWebcam)
 PRODUCT_VENDOR_PROPERTIES += ro.usb.uvc.enabled=true
+PRODUCT_PACKAGES += DeviceAsWebcamOverlay
