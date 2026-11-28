@@ -231,15 +231,6 @@
       "HoldFd": true
     },
     {
-      "Name": "SchedBoost",
-      "Paths": ["/proc/sys/kernel/sched_boost"],
-      "Values": [
-        "1",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
       "Name": "DisplayWakeup",
       "Paths": ["/sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-crtc-0/early_wakeup"],
       "Values": [
@@ -470,12 +461,6 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "SchedBoost",
-      "Duration": 3000,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 3000,
       "Value": "9999999"
@@ -557,12 +542,6 @@
       "Node": "L3BigClusterMinFreq",
       "Duration": 3000,
       "Value": "1478400000"
-    },
-    {
-      "PowerHint": "CAMERA_LAUNCH",
-      "Node": "SchedBoost",
-      "Duration": 1000,
-      "Value": "1"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
