@@ -334,13 +334,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.health.storage-service.default
 
-# Light HAL
+# Light HAL (AIDL; backlight only). HDR HBM is written by the HWC directly.
 PRODUCT_PACKAGES += \
-    lights.qcom \
-    hardware.google.light@1.0-service
+    android.hardware.light-service.lineage
 
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.hardware.lights=qcom
+# Drive only panel0-backlight, not the unused pmi8998 WLED ("backlight").
+$(call soong_config_set_bool,lineagelight,prefer_panel_backlight,true)
 
 # Memtrack HAL
 PRODUCT_PACKAGES += \
