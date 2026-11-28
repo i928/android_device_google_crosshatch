@@ -64,10 +64,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('pixelatoms-cpp.so', 'pixelatoms-cpp-legacy.so'),
     'vendor/bin/hw/vendor.qti.media.c2@1.0-service': blob_fixup()
         .replace_needed('libavservices_minijail_vendor.so', 'libavservices_minijail.so'),
-    (
-        'vendor/lib64/android.hardware.keymaster@4.1-impl.nos.so',
-        'vendor/lib64/libwvhidl@1.3.so',
-    ): blob_fixup()
+    'vendor/lib64/android.hardware.keymaster@4.1-impl.nos.so': blob_fixup()
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so')
+        .add_needed('libcrypto_shim.so'),
+    'vendor/lib64/libwvhidl@1.3.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
     (
         'vendor/bin/mm-pp-dpps',
