@@ -87,3 +87,4 @@ genfscon sysfs /devices/virtual/misc/msm_multi_aac u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/misc/msm_qcelp u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/misc/msm_wma u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/misc/msm_wmapro u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a600000.ssusb/a600000.dwc3/udc u:object_r:sysfs_udc:s0
