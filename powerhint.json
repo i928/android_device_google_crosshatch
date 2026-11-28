@@ -2,7 +2,7 @@
   "Nodes": [
     {
       "Name": "CPULittleClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
+      "Paths": ["/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq"],
       "Values": [
         "9999999",
         "1420800",
@@ -19,7 +19,7 @@
     },
     {
       "Name": "CPULittleClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
+      "Paths": ["/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq"],
       "Values": [
         "9999999",
         "1420800",
@@ -32,7 +32,7 @@
     },
     {
       "Name": "CPUBigClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq",
+      "Paths": ["/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq"],
       "Values": [
         "9999999",
         "1996800",
@@ -50,7 +50,7 @@
     },
     {
       "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq",
+      "Paths": ["/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq"],
       "Values": [
         "9999999",
         "1459200",
@@ -63,7 +63,7 @@
     },
     {
       "Name": "GPUMaxFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
+      "Paths": ["/sys/class/kgsl/kgsl-3d0/devfreq/max_freq"],
       "Values": [
         "710000000",
         "342000000"
@@ -73,7 +73,7 @@
     },
     {
       "Name": "GPUMinFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
+      "Paths": ["/sys/class/kgsl/kgsl-3d0/devfreq/min_freq"],
       "Values": [
         "520000000",
         "342000000",
@@ -83,7 +83,7 @@
     },
     {
       "Name": "GPUBusMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,gpubw/min_freq",
+      "Paths": ["/sys/class/devfreq/soc:qcom,gpubw/min_freq"],
       "Values": [
         "6881",
         "5931",
@@ -94,7 +94,7 @@
     },
     {
       "Name": "GPUForceRailOn",
-      "Path": "/sys/class/kgsl/kgsl-3d0/force_rail_on",
+      "Paths": ["/sys/class/kgsl/kgsl-3d0/force_rail_on"],
       "Values": [
         "1",
         "0"
@@ -103,7 +103,7 @@
     },
     {
       "Name": "GPUForceClkOn",
-      "Path": "/sys/class/kgsl/kgsl-3d0/force_clk_on",
+      "Paths": ["/sys/class/kgsl/kgsl-3d0/force_clk_on"],
       "Values": [
         "1",
         "0"
@@ -112,7 +112,7 @@
     },
     {
       "Name": "GPUIdleTimer",
-      "Path": "/sys/class/kgsl/kgsl-3d0/idle_timer",
+      "Paths": ["/sys/class/kgsl/kgsl-3d0/idle_timer"],
       "Values": [
         "10000",
         "80"
@@ -121,7 +121,7 @@
     },
     {
       "Name": "TASchedtuneBoost",
-      "Path": "/dev/stune/top-app/schedtune.boost",
+      "Paths": ["/dev/stune/top-app/schedtune.boost"],
       "Values": [
         "50",
         "10"
@@ -130,7 +130,7 @@
     },
     {
       "Name": "CPUBWHystTriggerCount",
-      "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/hyst_trigger_count",
+      "Paths": ["/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/hyst_trigger_count"],
       "Values": [
         "0",
         "3"
@@ -139,7 +139,7 @@
     },
     {
       "Name": "CPUBWHistMemory",
-      "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/hist_memory",
+      "Paths": ["/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/hist_memory"],
       "Values": [
         "0",
         "20"
@@ -148,7 +148,7 @@
     },
     {
       "Name": "CPUBWHystLength",
-      "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/hyst_length",
+      "Paths": ["/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/hyst_length"],
       "Values": [
         "0",
         "10"
@@ -157,7 +157,7 @@
     },
     {
       "Name": "CPUBWSampleMs",
-      "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/sample_ms",
+      "Paths": ["/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/sample_ms"],
       "Values": [
         "10",
         "4"
@@ -166,7 +166,7 @@
     },
     {
       "Name": "CPUBWIOPercent",
-      "Path": "/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/io_percent",
+      "Paths": ["/sys/class/devfreq/soc:qcom,cpubw/bw_hwmon/io_percent"],
       "Values": [
         "80",
         "40"
@@ -175,7 +175,7 @@
     },
     {
       "Name": "CPUBWMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,cpubw/min_freq",
+      "Paths": ["/sys/class/devfreq/soc:qcom,cpubw/min_freq"],
       "Values": [
         "14236",
         "6500",
@@ -186,7 +186,7 @@
     },
     {
       "Name": "LLCCBWMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,llccbw/min_freq",
+      "Paths": ["/sys/class/devfreq/soc:qcom,llccbw/min_freq"],
       "Values": [
         "6881",
         "2597",
@@ -196,7 +196,7 @@
     },
     {
       "Name": "LLCCBWSampleMs",
-      "Path": "/sys/class/devfreq/soc:qcom,llccbw/bw_hwmon/sample_ms",
+      "Paths": ["/sys/class/devfreq/soc:qcom,llccbw/bw_hwmon/sample_ms"],
       "Values": [
         "10",
         "4"
@@ -205,7 +205,7 @@
     },
     {
       "Name": "L3LittleClusterMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,l3-cpu0/min_freq",
+      "Paths": ["/sys/class/devfreq/soc:qcom,l3-cpu0/min_freq"],
       "Values": [
         "1478400000",
         "300000000"
@@ -214,7 +214,7 @@
     },
     {
       "Name": "L3BigClusterMinFreq",
-      "Path": "/sys/class/devfreq/soc:qcom,l3-cpu4/min_freq",
+      "Paths": ["/sys/class/devfreq/soc:qcom,l3-cpu4/min_freq"],
       "Values": [
         "1478400000",
         "300000000"
@@ -223,7 +223,7 @@
     },
     {
       "Name": "PMQoSCpuDmaLatency",
-      "Path": "/dev/cpu_dma_latency",
+      "Paths": ["/dev/cpu_dma_latency"],
       "Values": [
         "44",
         "100"
@@ -232,7 +232,7 @@
     },
     {
       "Name": "SchedBoost",
-      "Path": "/proc/sys/kernel/sched_boost",
+      "Paths": ["/proc/sys/kernel/sched_boost"],
       "Values": [
         "1",
         "0"
@@ -241,7 +241,7 @@
     },
     {
       "Name": "DisplayWakeup",
-      "Path": "/sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-crtc-0/early_wakeup",
+      "Paths": ["/sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-crtc-0/early_wakeup"],
       "Values": [
         "1",
         "0"
@@ -249,7 +249,7 @@
     },
     {
       "Name": "PowerHALMainState",
-      "Path": "vendor.powerhal.state",
+      "Paths": ["vendor.powerhal.state"],
       "Values": [
         "VR_SUSTAINED_PERFORMANCE",
         "SUSTAINED_PERFORMANCE",
@@ -260,7 +260,7 @@
     },
     {
       "Name": "PowerHALAudioState",
-      "Path": "vendor.powerhal.audio",
+      "Paths": ["vendor.powerhal.audio"],
       "Values": [
         "AUDIO_STREAMING_LOW_LATENCY",
         ""
@@ -269,7 +269,7 @@
     },
     {
       "Name": "PowerHALRenderingState",
-      "Path": "vendor.powerhal.rendering",
+      "Paths": ["vendor.powerhal.rendering"],
       "Values": [
         "EXPENSIVE_RENDERING",
         ""
@@ -278,7 +278,7 @@
     },
     {
       "Name": "ThermalMode",
-      "Path": "vendor.thermal.vr_mode",
+      "Paths": ["vendor.thermal.vr_mode"],
       "Values": [
         "-vr",
         "-novr"
