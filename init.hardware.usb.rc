@@ -35,6 +35,10 @@ on early-boot
     mkdir /config/usb_gadget/g1/functions/cser.nmea.1
     mkdir /config/usb_gadget/g1/functions/gsi.rmnet
     mkdir /config/usb_gadget/g1/functions/gsi.rndis
+    # NCM tethering (software path; gsi.rndis via IPA hangs the bus on 4.14)
+    mkdir /config/usb_gadget/g1/functions/ncm.0
+    # ncm0, not usb0: EthernetTracker claims (usb|eth)\d+ and would run a DHCP client on it
+    write /config/usb_gadget/g1/functions/ncm.0/ifname "ncm%d"
     mkdir /config/usb_gadget/g1/functions/qdss.qdss
     mkdir /config/usb_gadget/g1/configs/b.1 0770
     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770

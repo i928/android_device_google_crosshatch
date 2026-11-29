@@ -245,6 +245,12 @@ static Status validateAndSetVidPid(int64_t functions) {
                 ALOGE("Invalid vendorFunctions set: %s", vendorFunctions.c_str());
             ret = setVidPid("0x18d1", "0x2d05");
             break;
+        case GadgetFunction::NCM:
+            ret = setVidPid("0x18d1", "0x4eeb");
+            break;
+        case GadgetFunction::ADB | GadgetFunction::NCM:
+            ret = setVidPid("0x18d1", "0x4eec");
+            break;
         case GadgetFunction::UVC:
             ret = setVidPid("0x18d1", "0x4eed");
             break;
@@ -290,6 +296,12 @@ Status UsbGadget::setupFunctions(uint64_t functions,
     // MTP/PTP, MIDI, accessory, audio source, RNDIS and UVC (ro.usb.uvc.enabled).
     if (addGenericAndroidFunctions(&monitorFfs, functions, &ffsEnabled, &i) != Status::SUCCESS)
         return Status::ERROR;
+
+    // NCM is not in the pixel AIDL helpers; it is a plain configfs function.
+    if ((functions & GadgetFunction::NCM) != 0) {
+        ALOGI("setCurrentUsbFunctions ncm");
+        if (linkFunction("ncm.0", i++)) return Status::ERROR;
+    }
 
     std::string vendorFunctions = getVendorFunctions();
 
