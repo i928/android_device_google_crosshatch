@@ -72,6 +72,10 @@ PRODUCT_CHARACTERISTICS := nosdcard
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
 PRODUCT_SHIPPING_API_LEVEL := 28
 
+# Bluetooth HCI: AIDL wrapper around the vendor passthrough HIDL impl
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth-service.crosshatch
+
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
 PRODUCT_COPY_FILES += \
