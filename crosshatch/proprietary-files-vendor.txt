@@ -7,7 +7,6 @@ vendor/bin/cnss-daemon
 vendor/bin/cnss_diag
 vendor/bin/easelmanagerd
 vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service.fpc
-vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti
 vendor/bin/hw/android.hardware.confirmationui@1.0-service-google
 vendor/bin/hw/android.hardware.drm@1.3-service.widevine
 vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
@@ -116,7 +115,6 @@ vendor/etc/default_c1.mps
 vendor/etc/flp.conf
 vendor/etc/init/PaintboxDriver.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.2-service.fpc.rc
-vendor/etc/init/android.hardware.bluetooth@1.0-service-qti.rc
 vendor/etc/init/android.hardware.confirmationui@1.0-service-google.rc
 vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
