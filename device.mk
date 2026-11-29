@@ -87,6 +87,10 @@ PRODUCT_SHIPPING_API_LEVEL := 28
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.crosshatch
 
+# Gatekeeper: AIDL wrapper around the QTI HIDL passthrough impl
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper-service.crosshatch
+
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
 PRODUCT_COPY_FILES += \
