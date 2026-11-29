@@ -576,6 +576,11 @@ PRODUCT_PACKAGES += \
     ipacm \
     IPACM_cfg.xml
 
+# USB tethering over NCM (ncm0) instead of IPA RNDIS: gsi.rndis -> RNDIS_IPA
+# hangs the bus on msm-4.14 (CPU stuck, modem WLAN assert, watchdog panic).
+PRODUCT_PACKAGES += \
+    NcmTetheringOverlay
+
 #Set default CDMA subscription to RUIM
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.telephony.default_cdma_sub=0
