@@ -374,7 +374,7 @@ PRODUCT_PACKAGES += \
 # NFC and Secure Element packages
 PRODUCT_PACKAGES += \
     Tag \
-    android.hardware.nfc@1.2-service \
+    android.hardware.nfc-service.nxp \
     android.hardware.secure_element@1.1-service-disabled
 
 PRODUCT_PRODUCT_PROPERTIES += \
