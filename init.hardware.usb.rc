@@ -20,7 +20,7 @@ on early-boot
     mkdir /config/usb_gadget/g1/strings/0x409 0770
     write /config/usb_gadget/g1/bcdUSB 0x0200
     write /config/usb_gadget/g1/idVendor 0x18d1
-    write /config/usb_gadget/g1/bcdDevice 0x0440
+    write /config/usb_gadget/g1/bcdDevice 0x0441
     write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
     write /config/usb_gadget/g1/strings/0x409/manufacturer ${ro.product.manufacturer}
     write /config/usb_gadget/g1/strings/0x409/product ${ro.product.model}
@@ -39,6 +39,10 @@ on early-boot
     mkdir /config/usb_gadget/g1/functions/ncm.0
     # ncm0, not usb0: EthernetTracker claims (usb|eth)\d+ and would run a DHCP client on it
     write /config/usb_gadget/g1/functions/ncm.0/ifname "ncm%d"
+    # Windows binds its in-box UsbNcm driver only through the MS OS descriptor
+    # compatible ID (RNDIS gets "RNDIS" the same way); without it NCM tethering
+    # shows up on Windows as a device with no driver.
+    write /config/usb_gadget/g1/functions/ncm.0/os_desc/interface.ncm/compatible_id "WINNCM"
     mkdir /config/usb_gadget/g1/functions/qdss.qdss
     mkdir /config/usb_gadget/g1/configs/b.1 0770
     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770
@@ -135,7 +139,7 @@ on charger
     mkdir /config/usb_gadget/g1/strings/0x409 0770
     write /config/usb_gadget/g1/bcdUSB 0x0200
     write /config/usb_gadget/g1/idVendor 0x18d1
-    write /config/usb_gadget/g1/bcdDevice 0x0440
+    write /config/usb_gadget/g1/bcdDevice 0x0441
     write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
     write /config/usb_gadget/g1/strings/0x409/manufacturer Google
     write /config/usb_gadget/g1/strings/0x409/product Pixel
