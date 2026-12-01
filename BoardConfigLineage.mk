@@ -7,8 +7,6 @@
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
 TARGET_COMPILE_WITH_MSM_KERNEL := true
-TARGET_KERNEL_CLANG_VERSION := r416183b
-TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
 TARGET_KERNEL_CONFIG := b1c1_defconfig
 TARGET_KERNEL_LLVM_BINUTILS := false
 # Same msm-4.14 checkout as sunfish: the b1c1 port is in that line.
