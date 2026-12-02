@@ -25,8 +25,10 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/google/crosshatch',
     'hardware/google/interfaces',
-    'hardware/google/pixel',
+    'hardware/google/pixel/pixelstats',
+    'hardware/google/pixel/power-libperfmgr',
     'hardware/qcom/sdm845/display',
     'hardware/qcom/sdm845/gps',
     'hardware/qcom/wlan/legacy',
