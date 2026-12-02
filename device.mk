@@ -721,10 +721,12 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.protected_contents=true
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.verbose_logging_enabled=false
 
-# Pixel Logger
-
 include hardware/google/pixel/mm/device_legacy.mk
-include device/google/gs-common/thermal/thermal_hal/device.mk
+
+# Thermal
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.pixel \
+    thermal_symlinks
 
 # Citadel
 include hardware/google/pixel/citadel/citadel.mk

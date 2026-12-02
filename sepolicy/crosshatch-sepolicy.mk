@@ -20,3 +20,6 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/crosshatch/sepolicy/system_ext
 ifeq ($(PRODUCT_USE_QC_SPECIFIC_SYMLINKS), true)
 BOARD_SEPOLICY_DIRS += device/google/crosshatch/sepolicy/vendor/qcom/compat
 endif
+
+# thermal (from gs-common thermal_hal)
+BOARD_VENDOR_SEPOLICY_DIRS += device/google/crosshatch/sepolicy/vendor/google/thermal
