@@ -67,10 +67,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     chre_daemon_msm
 
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
-
 # Display
 $(call soong_config_set,qtidisplay,drmpp,true)
 
