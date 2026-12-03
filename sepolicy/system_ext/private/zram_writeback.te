@@ -1,0 +1,8 @@
+# zram writeback: fs_mgr (init) creates /data/per_boot/zram_swap, pins it and
+# hands it to zram through a loop device (fstab zram_backingdev_size). The
+# loop thread reads it as the kernel domain. Android 17 (cp2a) system/sepolicy
+# declares per_boot_file (private, so vendor policy cannot name it), labels
+# /data/per_boot and grants the kernel read and toolbox's rm -rf; init still
+# needs the pin ioctl on the file.
+allow init per_boot_file:file ioctl;
+allowxperm init per_boot_file:file ioctl { F2FS_IOC_SET_PIN_FILE };
