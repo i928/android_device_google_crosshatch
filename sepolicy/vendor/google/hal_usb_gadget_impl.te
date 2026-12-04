@@ -15,3 +15,6 @@ allow hal_usb_gadget_impl sysfs_extcon:dir search;
 
 # getUsbSpeed(): /sys/class/udc/a600000.dwc3/current_speed
 r_dir_file(hal_usb_gadget_impl, sysfs_udc)
+
+# Reads vendor.usb.config / persist.vendor.usb.config (Android 17 first boot)
+get_prop(hal_usb_gadget_impl, vendor_usb_config_prop)

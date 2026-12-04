@@ -1,0 +1,3 @@
+# The NFC app probes /data/vendor/nfc, which only the NFC HAL uses. A system
+# app must not access vendor data (Treble neverallow), so do not log it.
+dontaudit nfc nfc_vendor_data_file:dir search;
