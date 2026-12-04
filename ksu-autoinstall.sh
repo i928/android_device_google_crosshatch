@@ -439,6 +439,27 @@ done
 # case wait for setup to finish, say what is about to happen, then reboot.
 # .rebooted is written only then, so a reboot by the user in between does not
 # use up the one automatic reboot (the modules are active after it anyway).
+# On the first boot of a freshly installed slot (not yet marked successful),
+# vold mounts /data with checkpoint=disable and commits it only once the boot
+# is confirmed good. A reboot before that rolls /data back, so the next boot is
+# a "first boot" again: install, reboot, roll back... until the bootloader runs
+# out of retries and falls back to the other slot (sunfish 2026-11-12: sideload
+# + format data). Wait for the commit; if it never comes, do not reboot (the
+# modules activate on the next manual reboot).
+wait_data_checkpoint() {
+	cp_wait=0
+	while grep -q ' /data f2fs .*checkpoint=disable' /proc/mounts; do
+		cp_wait=$((cp_wait + 1))
+		if [ "$cp_wait" -gt 150 ]; then
+			log "[NO REBOOT] /data checkpoint not committed after 5 min; reboot by hand to activate."
+			return 1
+		fi
+		sleep 2
+	done
+	[ "$cp_wait" -gt 0 ] && { log "[CHECKPOINT] /data committed after $((cp_wait * 2)) s."; sync; }
+	return 0
+}
+
 if [ "$zip_installed" -gt 0 ] &&
    [ "$(settings get global device_provisioned 2>/dev/null)" != "1" ]; then
 	log "[WAITING] $zip_installed module zip(s) installed during setup; rebooting once Setup Wizard is finished."
@@ -446,6 +467,7 @@ if [ "$zip_installed" -gt 0 ] &&
 		sleep 3
 	done
 	log "[SETUP DONE] Setup Wizard complete."
+	wait_data_checkpoint || exit 0
 	# Logged either way: on the first wipe test nobody saw it, and without
 	# the result there was no telling whether it had been posted.
 	nout=$(cmd notification post -S bigtext -t "Restarting in 15 seconds" \
@@ -463,6 +485,7 @@ if [ "$zip_installed" -gt 0 ] &&
 	exit 0
 fi
 
+wait_data_checkpoint || exit 0
 : > "$STATE/.rebooted"
 log "[REBOOT CMD] Full reboot to activate $installed module(s) (not waiting for setup wizard)!"
 setprop sys.powerctl reboot,ksu-autoinstall
