@@ -103,9 +103,11 @@ WITHOUT_RESERVED_SIZE := true
 BOARD_SEPOLICY_DIRS += device/google/crosshatch/sepolicy-lineage/dynamic
 BOARD_SEPOLICY_DIRS += device/google/crosshatch/sepolicy-lineage/vendor
 # prebuilts/extra-apps is untracked local content (see device.mk); skip its
-# sepolicy when a freshly synced tree does not have it.
+# sepolicy when a freshly synced tree does not have it. Its file_contexts labels
+# /product/app, so it belongs to the product policy: Android 17's Treble
+# labeling check rejects vendor file_contexts that label platform partitions.
 ifneq ($(wildcard device/google/crosshatch/prebuilts/extra-apps/sepolicy/file_contexts),)
-BOARD_VENDOR_SEPOLICY_DIRS += device/google/crosshatch/prebuilts/extra-apps/sepolicy
+PRODUCT_PRIVATE_SEPOLICY_DIRS += device/google/crosshatch/prebuilts/extra-apps/sepolicy
 endif
 
 # Verified Boot
