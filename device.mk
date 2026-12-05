@@ -492,6 +492,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ConnectivityOverlay
 
+# NFC (NfcNci is an APEX on A16+: static overlay/packages/apps/Nfc no longer applies)
+PRODUCT_PACKAGES += \
+    NfcOverlayCrosshatch
+
 # Audio effects
 PRODUCT_PACKAGES += \
     libvolumelistener \
