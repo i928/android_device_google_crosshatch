@@ -48,7 +48,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/data-adb-seed/boot-completed.d/shizuku_dedup.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/data-adb-seed/boot-completed.d/shizuku_dedup.sh \
     $(LOCAL_PATH)/data-adb-seed/boot-completed.d/revanced_yt_client.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/data-adb-seed/boot-completed.d/revanced_yt_client.sh \
     $(LOCAL_PATH)/data-adb-seed/boot-completed.d/release_hide_apps.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/data-adb-seed/boot-completed.d/release_hide_apps.sh \
-    $(LOCAL_PATH)/data-adb-seed/boot-completed.d/felica_hide.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/data-adb-seed/boot-completed.d/felica_hide.sh
+    $(LOCAL_PATH)/data-adb-seed/boot-completed.d/felica_hide.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/data-adb-seed/boot-completed.d/felica_hide.sh \
+    $(LOCAL_PATH)/data-adb-seed/service.d/obb-legacy-rmdir.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/data-adb-seed/service.d/obb-legacy-rmdir.sh
 
 # f2fs_io for /data/adb/daily_clean.sh (compress_mode=user)
 PRODUCT_PACKAGES += \

@@ -18,6 +18,13 @@ on post-fs-data
     copy /system_ext/etc/data-adb-seed/boot-completed.d/felica_hide.sh /data/adb/boot-completed.d/felica_hide.sh
     chmod 0755 /data/adb/boot-completed.d/felica_hide.sh
 
+    # KernelSU service.d (runs before the first unlock): removes the empty
+    # legacy /data/media/obb so migrate_legacy_obb_data does not wipe
+    # Android/obb when vold app data isolation is on (see the script).
+    mkdir /data/adb/service.d 0755 root root
+    copy /system_ext/etc/data-adb-seed/service.d/obb-legacy-rmdir.sh /data/adb/service.d/obb-legacy-rmdir.sh
+    chmod 0755 /data/adb/service.d/obb-legacy-rmdir.sh
+
     # Leftovers of the crond setup (crond ran daily_clean.sh and
     # f2fs_compress.sh); daily_clean_timer.sh replaced it, as on sunfish.
     # Copies here never delete, so remove the old files once.
