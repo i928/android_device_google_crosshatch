@@ -9,7 +9,12 @@ BOARD_KERNEL_IMAGE_NAME := Image.lz4
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_KERNEL_CLANG_VERSION := r614150
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
+include device/google/crosshatch/crosshatch-kernel.mk
+ifeq ($(CROSSHATCH_KERNEL),4.19)
+TARGET_KERNEL_CONFIG := vendor/sdm845-perf_defconfig vendor/b1c1.config
+else
 TARGET_KERNEL_CONFIG := b1c1_defconfig
+endif
 TARGET_KERNEL_LLVM_BINUTILS := false
 # ld.lld for the LTO link (4.9 kernel branch clang23-lld-lto: Clang 23 ships no
 # LLVMgold.so for gold). Only LD: LLVM_BINUTILS would also force LLVM=1 LLVM_IAS=1.
@@ -21,7 +26,14 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += KSU_VERSION_TAG_OVERRIDE=v3.4.1
 # Same msm-4.14 checkout as sunfish (lineage-23.2_pr_pub_private): the b1c1 port is
 # in that line, and its KernelSU manager pin (dev.i928.mgr, cert e77745f9) matches
 # the KernelSUNext.apk this device ships in /product/app.
+ifeq ($(CROSSHATCH_KERNEL),4.19)
+TARGET_KERNEL_SOURCE := kernel/google/msm-4.19
+# dtbo overlays are checked against their base dtb at build time
+TARGET_KERNEL_ADDITIONAL_FLAGS += \
+    DTC_OVERLAY_TEST_EXT=$(abspath .)/prebuilts/misc/linux-x86/libufdt/ufdt_apply_overlay
+else
 TARGET_KERNEL_SOURCE := kernel/google/msm-4.14
+endif
 
 # CROSSHATCH_KERNEL_DEBUG=<variant> builds the kernel with the options of
 # $(TARGET_KERNEL_SOURCE)/build.config.bluecross_<variant> (kasan, debug_hang,
@@ -72,7 +84,13 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
 # msm-4.14: boot.img carries only the sdm845 v2.1 base dtb (the board parts are
 # in the dtbo), and dtbo.img is built from dtbo-4.14.cfg (4.9's kernel built its
 # own dtbo.img from dtboimg.cfg; 4.14's has no board ids).
+# msm-4.19 builds one sdm845 v2.1 base dtb for b1c1 (google/sdm845-v2.1-b1c1);
+# the same dtbo-4.14.cfg names its b1/c1 overlays.
+ifeq ($(CROSSHATCH_KERNEL),4.19)
+TARGET_DTB_LIST_WILDCARD := google/sdm845-v2.1-b1c1
+else
 TARGET_DTB_LIST_WILDCARD := google/qcom-base/sdm845-v2.1
+endif
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_DTBO_CFG := device/google/crosshatch/dtbo-4.14.cfg
 # clk_ignore_unused (bring-up leftover) is gone: it kept unused clocks running in
