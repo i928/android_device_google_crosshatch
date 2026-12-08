@@ -6,8 +6,13 @@ allow hal_sensors_default persist_sensors_file:dir create_dir_perms;
 allow hal_sensors_default persist_sensors_file:file create_file_perms;
 
 # interact with the sensors low power island (SLPI) CPU
-allow hal_sensors_default self:socket { create ioctl read write };
+# getattr: the QMI library calls getsockname() on its QRTR socket; the
+# msm-4.19 kernel reports that as self:socket getattr (qmi error -16 and
+# "No Sensors" without it).
+allow hal_sensors_default self:socket { create ioctl read write getattr };
 allowxperm hal_sensors_default self:socket ioctl msm_sock_ipc_ioctls;
+# low-latency stream buffers (libsns_low_lat_stream_stub) come from ion
+allow hal_sensors_default ion_device:chr_file r_file_perms;
 r_dir_file(hal_sensors_default, sysfs_msm_subsys);
 
 allow hal_sensors_default qdsp_device:chr_file r_file_perms;
