@@ -98,11 +98,11 @@ TARGET_VENDOR_PROP := $(LOCAL_PATH)/vendor.prop
 # labels Qualcomm and Google platform apps in vendor policy; report those as warnings.
 PRODUCT_ENFORCE_SELINUX_TREBLE_LABELING := false
 
-# Updater: OTA feed in github.com/i928/OTA (branch lineage-23.2, Updater API v2
-# = JSON list), zips on SourceForge; written and pushed by ~/bin/deploy_ota.sh.
-# deploy_ota also puts each 23.2 build on the lineage-22.2 feed in the API v1
-# format ({"response": [...]}) the 22.2 Updater parses, so 22.2 phones upgrade
-# in place. allow_major_upgrades lets the Updater install a newer major version.
+# Updater: OTA feed in github.com/i928/OTA (branch lineage-24.0, Updater API v2
+# = JSON list), zips on SourceForge (crosshatch/android17); written and pushed
+# by ~/bin/deploy_ota.sh. 23.2 (A16) phones are offered 24.0 only by a 23.2-feed
+# entry published by hand. allow_major_upgrades lets the Updater install a
+# newer major version.
 PRODUCT_PRODUCT_PROPERTIES += \
-    lineage.updater.uri=https://raw.githubusercontent.com/i928/OTA/lineage-23.2/builds/{device}.json \
+    lineage.updater.uri=https://raw.githubusercontent.com/i928/OTA/lineage-24.0/builds/{device}.json \
     lineage.updater.allow_major_upgrades=true
