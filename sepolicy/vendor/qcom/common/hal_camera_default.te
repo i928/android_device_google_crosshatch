@@ -32,3 +32,6 @@ binder_call(hal_camera_default, easel)
 dontaudit hal_camera_default kernel:system module_request;
 
 dontaudit hal_camera_default vendor_display_prop:file r_file_perms;
+
+# A17: the camera provider reads ro.zygote.disable_gl_preload at start
+get_prop(hal_camera_default, zygote_config_prop)
