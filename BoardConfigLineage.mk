@@ -80,7 +80,10 @@ TARGET_KERNEL_HEADERS_SOURCE := kernel/google/msm-4.9
 TARGET_KERNEL_ADDITIONAL_FLAGS += \
     HOSTCC=$(TARGET_KERNEL_CLANG_PATH)/bin/clang \
     HOSTCXX=$(TARGET_KERNEL_CLANG_PATH)/bin/clang++ \
-    CC=$(TARGET_KERNEL_CLANG_PATH)/bin/clang
+    CC="$(CCACHE_BIN) $(TARGET_KERNEL_CLANG_PATH)/bin/clang"
+# CC keeps ccache in front: this CC= replaces kernel.mk's own CC="ccache clang",
+# so without it every kernel build of this device compiled from scratch.
+# CCACHE_BIN is empty without USE_CCACHE, leaving plain clang.
 # msm-4.14: boot.img carries only the sdm845 v2.1 base dtb (the board parts are
 # in the dtbo), and dtbo.img is built from dtbo-4.14.cfg (4.9's kernel built its
 # own dtbo.img from dtboimg.cfg; 4.14's has no board ids).
