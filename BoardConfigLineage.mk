@@ -23,9 +23,11 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := LD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld
 # KernelSU-Next takes its version name from `git describe --tags`, but repo
 # sync fetches no tags, so the manager showed v0.0.0. Pin the name.
 TARGET_KERNEL_ADDITIONAL_FLAGS += KSU_VERSION_TAG_OVERRIDE=v3.4.1
-# Same msm-4.14 checkout as sunfish (lineage-23.2_pr_pub_private): the b1c1 port is
-# in that line, and its KernelSU manager pin (dev.i928.mgr, cert e77745f9) matches
-# the KernelSUNext.apk this device ships in /product/app.
+# Kernel source by CROSSHATCH_KERNEL. Personal builds: msm-4.19 lineage-24.0_pr-b1c1
+# or msm-4.14 lineage-24.0_pr_pub_private, both pinning our own KernelSU manager
+# (dev.i928.mgr, cert e77745f9). Releases build msm-4.14 lineage-24.0_pr_pub, which
+# has no pin, so the kernel accepts the official manager (ksu-official/, cert
+# 79e59011); otapub.sh refuses a pinned kernel.
 ifeq ($(CROSSHATCH_KERNEL),4.19)
 TARGET_KERNEL_SOURCE := kernel/google/msm-4.19
 # dtbo overlays are checked against their base dtb at build time
