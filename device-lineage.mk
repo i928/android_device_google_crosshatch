@@ -94,9 +94,6 @@ PRODUCT_PACKAGES += \
 # Properties
 TARGET_VENDOR_PROP := $(LOCAL_PATH)/vendor.prop
 
-# Android 17 enforces Treble app labeling for board API 202604 and later. The 2019 vendor partition
-# labels Qualcomm and Google platform apps in vendor policy; report those as warnings.
-PRODUCT_ENFORCE_SELINUX_TREBLE_LABELING := false
 
 # Updater: OTA feed in github.com/i928/OTA (branch lineage-24.0, Updater API v2
 # = JSON list), zips on SourceForge (crosshatch/android17); written and pushed
