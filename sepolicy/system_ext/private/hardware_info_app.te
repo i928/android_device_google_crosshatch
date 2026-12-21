@@ -1,10 +1,5 @@
 app_domain(hardware_info_app)
 
-# Not coredomain: it reads vendor sysfs nodes and maxfg_device (vendor policy).
-userdebug_or_eng(`
-    typeattribute hardware_info_app treble_labeling_violators;
-')
-
 # App
 allow hardware_info_app app_data_file:file execute;
 
